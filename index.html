@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teatro Municipal de Mococa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <!-- ACESSIBILIDADE -->
+    <div class="acessibilidade">
+        <p>Prefeitura Municipal de Mococa</p>
+
+        <div>
+            <a href="#" id="btn-aumentar-texto">Aumentar texto</a>
+            <a href="#" id="btn-contraste">Contraste</a>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header>
+
+        <div class="topo">
+            <img src="img/logo prefeitura.png" alt="Logo da Prefeitura de Mococa">
+
+            <div>
+                <p>📞 <span id="info-telefone">(19) 3665-8044</span></p>
+                <p id="info-horario">Atendimento: segunda a sexta, 9h às 17h</p>
+            </div>
+        </div>
+
+        <!-- MENU -->
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#teatro">O Teatro</a>
+            <a href="#agenda">Agenda Cultural</a>
+            <a href="#noticias">Notícias</a>
+            <a href="#ingressos">Ingressos</a>
+            <a href="#contato">Contato</a>
+            <a href="acesso.html" class="link-usuario" title="Entrar ou cadastrar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+                </svg>
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- INÍCIO COM CARROSSEL -->
+    <section id="inicio" class="inicio">
+
+        <!-- CARROSSEL DE FUNDO -->
+        <div class="carrossel">
+
+            <div class="slide ativo">
+                <img src="img/teatro.webp" alt="Teatro Municipal de Mococa">
+            </div>
+
+            <div class="slide">
+                <img src="img/assentos.webp" alt="Interior do Teatro Municipal">
+            </div>
+
+            <div class="slide">
+                <img src="img/img piano.webp" alt="Espaço cultural do teatro">
+            </div>
+
+        </div>
+
+        <!-- TEXTO SOBRE AS FOTOS -->
+        <div class="texto-inicio">
+
+            <h1>
+                Teatro Municipal<br>
+                de Mococa
+            </h1>
+
+            <p>
+                Informações, programação e atividades culturais
+                do Teatro Municipal de Mococa em um único espaço.
+            </p>
+
+            <a href="#agenda" class="botao">Consultar programação</a>
+            <a href="#teatro" class="botao branco">Conheça o teatro</a>
+
+        </div>
+
+        <!-- SETAS -->
+        <button class="anterior" onclick="mudarSlide(-1)">&#10094;</button>
+        <button class="proximo" onclick="mudarSlide(1)">&#10095;</button>
+
+        <!-- INDICADORES -->
+        <div class="indicadores">
+            <span class="indicador ativo" onclick="irParaSlide(0)"></span>
+            <span class="indicador" onclick="irParaSlide(1)"></span>
+            <span class="indicador" onclick="irParaSlide(2)"></span>
+        </div>
+
+    </section>
+
+
+    <!-- ACESSO RÁPIDO -->
+    <section class="acesso">
+
+        <p>ACESSO RÁPIDO</p>
+        <h2>Encontre o que precisa</h2>
+
+        <div class="cards">
+
+            <a href="#agenda">
+                📅
+                <strong>Agenda Cultural</strong>
+                <small>Confira os próximos eventos</small>
+            </a>
+
+            <a href="#ingressos">
+                🎟️
+                <strong>Ingressos</strong>
+                <small>Valores e informações</small>
+            </a>
+
+            <a href="#teatro">
+                🏛️
+                <strong>O Teatro</strong>
+                <small>História e estrutura</small>
+            </a>
+
+            <a href="#contato">
+                📍
+                <strong>Localização</strong>
+                <small>Endereço e contato</small>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SOBRE O TEATRO -->
+    <section id="teatro" class="teatro">
+
+        <img src="img/teatro.webp" alt="Teatro Municipal de Mococa">
+
+        <div>
+
+            <p>INSTITUCIONAL</p>
+
+            <h2>Conheça o Teatro Municipal de Mococa</h2>
+
+            <p>
+                Conheça a história do teatro, sua importância para o
+                município, suas características e informações sobre
+                o espaço cultural.
+            </p>
+
+            <a href="historia.html">História do teatro →</a>
+            <a href="estrutura.html">Estrutura e tamanho →</a>
+            <a href="especificacoes.html">Especificações técnicas →</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- AGENDA -->
+    <section id="agenda" class="agenda-section">
+        <span class="subtitulo-secao">PROGRAMAÇÃO</span>
+        <h2>Agenda Cultural</h2>
+        <div id="lista-agenda">Carregando agenda...</div>
+
+        <div id="detalhe-evento" class="detalhe-card" style="display: none;">
+            <div class="detalhe-topo">
+                <span id="detalhe-categoria" class="detalhe-badge"></span>
+                <button type="button" id="fechar-detalhe" class="botao-fechar-detalhe">✕ Fechar</button>
+            </div>
+            <h3 id="detalhe-titulo"></h3>
+            <p id="detalhe-data"></p>
+            <p id="detalhe-descricao"></p>
+            <div class="detalhe-meta-grid">
+                <span id="detalhe-classificacao" class="detalhe-pill"></span>
+                <span id="detalhe-acessibilidade" class="detalhe-pill"></span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- NOTÍCIAS -->
+    <section id="noticias" class="noticias">
+
+        <p>INFORMAÇÃO</p>
+        <h2>Últimas notícias</h2>
+
+        <div class="cards">
+
+            <article>
+                <h3>Novidades sobre a programação</h3>
+                <small>01 de setembro de 2026</small>
+                <p>
+                    Confira as novidades e informações
+                    sobre os próximos eventos.
+                </p>
+                <a href="#">Leia mais →</a>
+            </article>
+
+            <article>
+                <h3>Novo evento confirmado</h3>
+                <small>05 de setembro de 2026</small>
+                <p>
+                    Saiba mais sobre o próximo evento
+                    realizado no teatro.
+                </p>
+                <a href="#">Leia mais →</a>
+            </article>
+
+            <article>
+                <h3>Cultura em Mococa</h3>
+                <small>10 de setembro de 2026</small>
+                <p>
+                    Conheça as atividades culturais
+                    realizadas no espaço.
+                </p>
+                <a href="#">Leia mais →</a>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- INGRESSOS -->
+    <section id="ingressos" class="ingressos">
+
+        <div>
+
+            <p>SERVIÇOS</p>
+
+            <h2>Ingressos e informações</h2>
+
+            <p>
+                Consulte valores, regras e informações
+                sobre os ingressos de cada evento.
+            </p>
+
+        </div>
+
+        <div>
+
+            <a href="#">Valores dos ingressos →</a>
+            <a href="#">Regras e meia-entrada →</a>
+            <a href="#">Histórico de compras →</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTATO -->
+    <section id="contato" class="contato">
+
+        <p>FALE CONOSCO</p>
+
+        <h2>Contato e localização</h2>
+
+        <div class="cards">
+
+            <div>
+                <strong>Endereço</strong>
+                <p id="info-endereco">Praça Marechal Deodoro, 82</p>
+            </div>
+
+            <div>
+                <strong>Telefone</strong>
+                <p>(19) 3665-8044</p>
+            </div>
+
+            <div>
+                <strong>Informações</strong>
+                <p>Consulte nossos canais oficiais de atendimento.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+
+        <h3>TEATRO MUNICIPAL</h3>
+
+        <p>
+            Informação, cultura e acesso à programação cultural.
+        </p>
+
+        <p>
+            Prefeitura Municipal de Mococa - SP
+        </p>
+
+        <p>
+            © 2026 Teatro Municipal de Mococa
+        </p>
+
+    </footer>
+
+    <script>
+        async function carregarInfoTeatro() {
+            try {
+                const resposta = await fetch('http://localhost:3000/info-teatro');
+                const info = await resposta.json();
+
+                if (!info || Object.keys(info).length === 0) return;
+
+                const elEndereco = document.getElementById('info-endereco');
+                const elTelefone = document.getElementById('info-telefone');
+                const elHorario = document.getElementById('info-horario');
+
+                if (elEndereco && info.endereco) elEndereco.textContent = info.endereco;
+                if (elTelefone && info.telefone) elTelefone.textContent = info.telefone;
+                if (elHorario && info.horario_atendimento) elHorario.textContent = info.horario_atendimento;
+            } catch (erro) {
+                console.error('Erro ao carregar informações do teatro:', erro);
+            }
+        }
+
+        carregarInfoTeatro();
+    </script>
+
+    <script>
+        async function carregarAgenda() {
+            const container = document.getElementById('lista-agenda');
+
+            try {
+                const resposta = await fetch('http://localhost:3000/eventos');
+                const eventos = await resposta.json();
+
+                if (!Array.isArray(eventos) || eventos.length === 0) {
+                    container.innerHTML = '<p>Nenhum evento cadastrado na agenda no momento.</p>';
+                    return;
+                }
+
+                container.innerHTML = eventos.map(evento => {
+                    const dataObj = new Date(evento.data_inicio);
+                    const dia = String(dataObj.getDate()).padStart(2, '0');
+                    const mes = dataObj.toLocaleDateString('pt-BR', {month: 'short'}).replace('.', '').toUpperCase();
+                    const hora = dataObj.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+
+                    return `
+          <article class="item-agenda">
+            <div class="caixa-data">
+              <span class="dia">${dia}</span>
+              <span class="mes">${mes}</span>
+            </div>
+
+            <div class="info-agenda">
+              <span class="categoria-evento">${(evento.categoria || 'EVENTO').toUpperCase()}</span>
+              <h3>${evento.titulo}</h3>
+              <p class="descricao-evento">${evento.descricao || ''}</p>
+              <p class="meta-evento">${hora} • Teatro Municipal</p>
+            </div>
+
+            <div class="acao-agenda">
+              <span>Classificação: ${evento.classificacao || 'Livre'}</span>
+              <a href="#evento-${evento.id_evento}" class="link-detalhes" onclick="event.preventDefault(); abrirDetalheEvento(${evento.id_evento})">Ver detalhes</a>
+            </div>
+          </article>
+        `;
+                }).join('');
+            } catch (erro) {
+                console.error('Erro ao carregar agenda:', erro);
+                container.innerHTML = '<p>Não foi possível carregar a agenda cultural.</p>';
+            }
+        }
+
+        async function abrirDetalheEvento(idEvento) {
+            const painel = document.getElementById('detalhe-evento');
+            const tituloEl = document.getElementById('detalhe-titulo');
+
+            try {
+                const resposta = await fetch(`http://localhost:3000/eventos/${idEvento}`);
+                if (!resposta.ok) return;
+
+                const evento = await resposta.json();
+                const dataObj = new Date(evento.data_inicio);
+                const dataFormatada = dataObj.toLocaleString('pt-BR', {
+                    dateStyle: 'long',
+                    timeStyle: 'short'
+                });
+
+                document.getElementById('detalhe-categoria').textContent = (evento.categoria || 'EVENTO').toUpperCase();
+                tituloEl.textContent = evento.titulo;
+                document.getElementById('detalhe-data').textContent = `Data e horário: ${dataFormatada}`;
+                document.getElementById('detalhe-descricao').textContent = evento.descricao || 'Sem descrição adicional.';
+                document.getElementById('detalhe-classificacao').textContent = `Classificação: ${evento.classificacao || 'Livre'}`;
+                document.getElementById('detalhe-acessibilidade').textContent = `Acessibilidade: ${evento.acessibilidade || 'Não informada'}`;
+
+                painel.style.display = 'block';
+                painel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+            } catch (erro) {
+                console.error('Erro ao carregar detalhe do evento:', erro);
+            }
+        }
+
+        document.getElementById('fechar-detalhe')?.addEventListener('click', () => {
+            document.getElementById('detalhe-evento').style.display = 'none';
+        });
+
+        carregarAgenda();
+    </script>
+
+    <script>
+        let slideAtual = 0;
+
+        const slides = document.querySelectorAll(".slide");
+        const indicadores = document.querySelectorAll(".indicador");
+
+        function mostrarSlide(numero) {
+            slides[slideAtual].classList.remove("ativo");
+            indicadores[slideAtual].classList.remove("ativo");
+
+            slideAtual = (numero + slides.length) % slides.length;
+
+            slides[slideAtual].classList.add("ativo");
+            indicadores[slideAtual].classList.add("ativo");
+        }
+
+        function mudarSlide(direcao) {
+            mostrarSlide(slideAtual + direcao);
+        }
+
+        function irParaSlide(numero) {
+            mostrarSlide(numero);
+        }
+
+        setInterval(function () {
+            mudarSlide(1);
+        }, 8000);
+    </script>
+
+    <script>
+        const usuarioLogadoIndex = localStorage.getItem('usuarioTeatro');
+        if (usuarioLogadoIndex) {
+            const u = JSON.parse(usuarioLogadoIndex);
+            const linkUsuario = document.querySelector('.link-usuario');
+            const nav = document.querySelector('nav');
+
+            if (linkUsuario && nav) {
+                linkUsuario.style.display = 'none';
+
+                const perfilLink = document.createElement('a');
+                perfilLink.href = 'acesso.html';
+                perfilLink.title = `Conectado: ${u.nome}`;
+                perfilLink.style.cssText = 'display: inline-flex; align-items: center; gap: 8px; position: static; float: none; margin-left: auto; color: #fff; text-decoration: none; font-size: 14px; white-space: nowrap;';
+
+                const svgClone = linkUsuario.querySelector('svg')?.cloneNode(true);
+                if (svgClone) {
+                    svgClone.style.flexShrink = '0';
+                    perfilLink.appendChild(svgClone);
+                }
+
+                const texto = document.createElement('span');
+                texto.textContent = `Olá, ${u.nome}`;
+                perfilLink.appendChild(texto);
+
+                if (u.tipo_usuario === 'admin') {
+                    const btnAdmin = document.createElement('a');
+                    btnAdmin.href = 'admin.html';
+                    btnAdmin.textContent = 'Painel Admin';
+                    btnAdmin.style.cssText = 'display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 4px; background: #ffffff; color: #155a8a; font-weight: bold; font-size: 13px; text-decoration: none; white-space: nowrap;';
+                    nav.appendChild(btnAdmin);
+                }
+
+                nav.appendChild(perfilLink);
+            }
+        }
+
+        (function inicializarAcessibilidade() {
+            const CHAVE_FONTE = 'teatro_nivel_fonte';
+            const CHAVE_CONTRASTE = 'teatro_alto_contraste';
+
+            let nivelFonte = Number(localStorage.getItem(CHAVE_FONTE) || '0');
+            let altoContraste = localStorage.getItem(CHAVE_CONTRASTE) === 'true';
+
+            function encontrarBotaoPorTexto(alvoTexto) {
+                const candidatos = Array.from(
+                    document.querySelectorAll('.acessibilidade a, .acessibilidade button, header a, nav a')
+                );
+                return candidatos.find(el => {
+                    if (el.children.length > 0) return false;
+                    return el.textContent.trim().toLowerCase() === alvoTexto.toLowerCase();
+                });
+            }
+
+            const btnAumentarTexto =
+                document.getElementById('btn-aumentar-texto') || encontrarBotaoPorTexto('Aumentar texto');
+
+            const btnContraste =
+                document.getElementById('btn-contraste') || encontrarBotaoPorTexto('Contraste');
+
+            function atualizarIndicadores() {
+                if (btnAumentarTexto) {
+                    btnAumentarTexto.classList.toggle('item-acessibilidade-ativo', nivelFonte > 0);
+                    btnAumentarTexto.title =
+                        nivelFonte === 0
+                            ? 'Aumentar texto (normal)'
+                            : nivelFonte === 1
+                                ? 'Aumentar texto (+15%)'
+                                : 'Aumentar texto (+30% — clique para voltar ao normal)';
+                }
+
+                if (btnContraste) {
+                    btnContraste.classList.toggle('item-acessibilidade-ativo', altoContraste);
+                    btnContraste.setAttribute('aria-pressed', String(altoContraste));
+                }
+            }
+
+            function aplicarEstado() {
+                document.documentElement.classList.remove('fonte-grande-1', 'fonte-grande-2');
+                if (nivelFonte === 1) {
+                    document.documentElement.classList.add('fonte-grande-1');
+                } else if (nivelFonte === 2) {
+                    document.documentElement.classList.add('fonte-grande-2');
+                }
+
+                document.body.classList.toggle('alto-contraste', altoContraste);
+
+                localStorage.setItem(CHAVE_FONTE, String(nivelFonte));
+                localStorage.setItem(CHAVE_CONTRASTE, String(altoContraste));
+
+                atualizarIndicadores();
+            }
+
+            if (btnAumentarTexto) {
+                btnAumentarTexto.style.cursor = 'pointer';
+                btnAumentarTexto.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    nivelFonte = (nivelFonte + 1) % 3;
+                    aplicarEstado();
+                });
+            }
+
+            if (btnContraste) {
+                btnContraste.style.cursor = 'pointer';
+                btnContraste.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    altoContraste = !altoContraste;
+                    aplicarEstado();
+                });
+            }
+
+            aplicarEstado();
+        })();
+    </script>
+
+
+    <!-- VLibras - Acessibilidade em Libras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+</body>
+
+</html>

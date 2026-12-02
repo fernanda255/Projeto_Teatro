@@ -1,0 +1,297 @@
+
+/* CONFIGURAÇÃO GERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: white;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* ACESSIBILIDADE */
+
+.acessibilidade {
+    background: #f1f1f1;
+    padding: 10px 6%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.acessibilidade a {
+    margin-left: 15px;
+}
+
+
+/* CABEÇALHO */
+
+.topo {
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topo img {
+    width: 300px;
+}
+
+.topo div {
+    text-align: right;
+    font-size: 13px;
+}
+
+
+/* MENU */
+
+nav {
+    background: #155a8a;
+    padding: 15px 6%;
+}
+
+nav a {
+    color: white;
+    margin-right: 25px;
+}
+
+
+/* CARROSSEL */
+
+.inicio {
+    height: 470px;
+    padding: 0 6%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    background: #0c3d60;
+}
+
+.carrossel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.slide.ativo {
+    opacity: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* ESCURECER AS FOTOS */
+
+.carrossel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.50);
+}
+
+/* TEXTO DO CARROSSEL */
+
+.texto-inicio {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.texto-inicio h1 {
+    font-size: 50px;
+    margin: 15px 0;
+}
+
+/* SETAS */
+
+.anterior,
+.proximo {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.anterior {
+    left: 15px;
+}
+
+.proximo {
+    right: 15px;
+}
+
+/* INDICADORES */
+
+.indicadores {
+    position: absolute;
+    z-index: 3;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.indicador {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+.indicador.ativo {
+    opacity: 1;
+}
+
+
+/* ESPECIFICAÇÕES TÉCNICAS */
+
+.especificacoes {
+    padding: 60px 6%;
+    background: #f4f4f4;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.especificacoes div {
+    flex: 1;
+}
+
+.subtitulo {
+    color: #155a8a;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.especificacoes h4 {
+    color: #155a8a;
+    font-size: 19px;
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+.especificacoes p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.especificacoes img {
+    width: 45%;
+    border-radius: 4px;
+}
+
+
+/* BOTÃO VOLTAR */
+
+.voltar {
+    padding: 30px 6%;
+}
+
+.voltar a {
+    display: inline-block;
+    background: #155a8a;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 4px;
+}
+
+.voltar a:hover {
+    background: #0c3d60;
+}
+
+
+/* RODAPÉ */
+
+footer {
+    background: #183746;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+footer p {
+    margin-top: 8px;
+}
+
+
+/* AJUSTE PARA CELULARES */
+
+@media (max-width: 768px) {
+
+    .acessibilidade {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .topo {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .topo img {
+        width: 220px;
+    }
+
+    .topo div {
+        text-align: center;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        margin-right: 0;
+    }
+
+    .texto-inicio h1 {
+        font-size: 32px;
+    }
+
+    .especificacoes {
+        flex-direction: column;
+        padding: 40px 6%;
+    }
+
+    .especificacoes img {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin — Teatro Municipal de Mococa</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-container {
+      max-width: 1080px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+    }
+
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      background: #155a8a;
+      color: #fff;
+    }
+
+    .admin-topbar-acoes {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .admin-topbar a,
+    .admin-topbar button {
+      padding: 7px 14px;
+      border-radius: 4px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-ver-site {
+      background: #fff;
+      color: #155a8a;
+      font-weight: bold;
+    }
+
+    .btn-sair {
+      background: #0c3d60;
+      color: #fff;
+    }
+
+    .resumo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card-resumo {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-left: 4px solid #155a8a;
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+
+    .card-resumo span {
+      display: block;
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    .card-resumo strong {
+      font-size: 26px;
+      color: #155a8a;
+    }
+
+    .painel-box {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .painel-box h3 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #155a8a;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .campo-admin {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .campo-admin.full {
+      grid-column: 1 / -1;
+    }
+
+    .campo-admin label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .campo-admin input,
+    .campo-admin select,
+    .campo-admin textarea {
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .form-nova-categoria {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+    }
+
+    .form-nova-categoria input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .acoes-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primario {
+      background: #155a8a;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-primario:hover {
+      background: #0c3d60;
+    }
+
+    .btn-secundario {
+      background: #eee;
+      color: #333;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .mensagem-feedback {
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 4px;
+      display: none;
+      font-size: 14px;
+    }
+
+    .mensagem-feedback.ok {
+      display: block;
+      background: #e6f4ea;
+      color: #137333;
+      border: 1px solid #b7e1cd;
+    }
+
+    .mensagem-feedback.erro {
+      display: block;
+      background: #fce8e6;
+      color: #c5221f;
+      border: 1px solid #fad2cf;
+    }
+
+    .lista-itens {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .linha-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border: 1px solid #e2e2e2;
+      border-radius: 6px;
+      background: #fafafa;
+      flex-wrap: wrap;
+    }
+
+    .linha-item p {
+      margin: 4px 0 0;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .linha-acoes {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-editar {
+      background: #155a8a;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-excluir {
+      background: #b91c1c;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-excluir:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const sessaoAdmin = JSON.parse(localStorage.getItem('usuarioTeatro') || 'null');
+    if (!sessaoAdmin || sessaoAdmin.tipo_usuario !== 'admin') {
+      window.location.href = 'acesso.html';
+    }
+  </script>
+
+  <header class="admin-topbar">
+    <h2>Painel Administrativo — Teatro Municipal de Mococa</h2>
+    <div class="admin-topbar-acoes">
+      <span id="nome-admin"></span>
+      <a href="index.html" class="btn-ver-site">Ver site</a>
+      <button type="button" id="btn-sair" class="btn-sair">Sair</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <div id="feedback-admin" class="mensagem-feedback"></div>
+
+    <section class="resumo-grid">
+      <div class="card-resumo">
+        <span>Eventos na agenda</span>
+        <strong id="total-eventos">0</strong>
+      </div>
+      <div class="card-resumo">
+        <span>Usuários cadastrados</span>
+        <strong id="total-usuarios">0</strong>
+      </div>
+      <div class="card-resumo">
+        <span>Perfil ativo</span>
+        <strong>ADMIN</strong>
+      </div>
+    </section>
+
+    <section class="painel-box">
+      <h3 id="titulo-form-evento">Cadastrar novo evento</h3>
+      <form id="form-evento">
+        <input type="hidden" id="evento-id-edicao">
+        <div class="form-grid">
+          <div class="campo-admin">
+            <label for="evento-titulo">Título *</label>
+            <input type="text" id="evento-titulo" required placeholder="Ex.: Peça de Teatro Municipal">
+          </div>
+
+          <div class="campo-admin">
+            <label for="evento-data">Data e hora de início *</label>
+            <input type="datetime-local" id="evento-data" required>
+          </div>
+
+          <div class="campo-admin">
+            <label for="evento-categoria">Categoria *</label>
+            <select id="evento-categoria" required>
+              <option value="">Carregando categorias...</option>
+            </select>
+          </div>
+
+          <div class="campo-admin">
+            <label for="evento-classificacao">Classificação</label>
+            <input type="text" id="evento-classificacao" value="Livre" placeholder="Ex.: Livre, 12 anos, 16 anos">
+          </div>
+
+          <div class="campo-admin full">
+            <label for="evento-acessibilidade">Acessibilidade</label>
+            <input type="text" id="evento-acessibilidade" placeholder="Ex.: Libras, audiodescrição, cadeirante">
+          </div>
+
+          <div class="campo-admin full">
+            <label for="evento-descricao">Descrição</label>
+            <textarea id="evento-descricao" rows="3" placeholder="Detalhes do evento..."></textarea>
+          </div>
+        </div>
+
+        <div class="acoes-form">
+          <button type="submit" id="btn-salvar-evento" class="btn-primario">Salvar evento</button>
+          <button type="button" id="btn-cancelar-edicao" class="btn-secundario" style="display: none;">Cancelar edição</button>
+        </div>
+      </form>
+
+      <form id="form-nova-categoria" class="form-nova-categoria">
+        <input type="text" id="nova-categoria-nome" placeholder="Nova categoria (ex.: Musical, Infantil)" required>
+        <button type="submit" class="btn-secundario">Adicionar categoria</button>
+      </form>
+    </section>
+
+    <section class="painel-box">
+      <h3>Eventos cadastrados</h3>
+      <div id="lista-eventos-admin" class="lista-itens">Carregando eventos...</div>
+    </section>
+
+    <section class="painel-box">
+      <h3>Usuários cadastrados</h3>
+      <div id="lista-usuarios-admin" class="lista-itens">Carregando usuários...</div>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = 'http://localhost:3000';
+    const usuarioAtual = JSON.parse(localStorage.getItem('usuarioTeatro') || 'null');
+    let eventosCache = [];
+
+    if (usuarioAtual && document.getElementById('nome-admin')) {
+      document.getElementById('nome-admin').textContent = `Olá, ${usuarioAtual.nome}`;
+    }
+
+    document.getElementById('btn-sair')?.addEventListener('click', () => {
+      localStorage.removeItem('usuarioTeatro');
+      window.location.href = 'acesso.html';
+    });
+
+    function mostrarFeedback(texto, tipo = 'ok') {
+      const box = document.getElementById('feedback-admin');
+      box.textContent = texto;
+      box.className = `mensagem-feedback ${tipo}`;
+    }
+
+    function formatarParaInputDatetime(dataIso) {
+      if (!dataIso) return '';
+      const d = new Date(dataIso);
+      if (Number.isNaN(d.getTime())) return '';
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function resetarFormularioEvento() {
+      document.getElementById('form-evento').reset();
+      document.getElementById('evento-id-edicao').value = '';
+      document.getElementById('evento-categoria').value = '';
+      document.getElementById('evento-classificacao').value = 'Livre';
+      document.getElementById('titulo-form-evento').textContent = 'Cadastrar novo evento';
+      document.getElementById('btn-salvar-evento').textContent = 'Salvar evento';
+      document.getElementById('btn-cancelar-edicao').style.display = 'none';
+    }
+
+    document.getElementById('btn-cancelar-edicao')?.addEventListener('click', resetarFormularioEvento);
+
+    async function prepararEdicaoEvento(idEvento) {
+      const ev = eventosCache.find(item => Number(item.id_evento) === Number(idEvento));
+      if (!ev) return;
+
+      await carregarCategoriasAdmin();
+
+      document.getElementById('evento-id-edicao').value = ev.id_evento;
+      document.getElementById('evento-titulo').value = ev.titulo || '';
+      document.getElementById('evento-data').value = formatarParaInputDatetime(ev.data_inicio);
+      document.getElementById('evento-categoria').value = ev.id_categoria || '';
+      document.getElementById('evento-classificacao').value = ev.classificacao || 'Livre';
+      document.getElementById('evento-acessibilidade').value = ev.acessibilidade || '';
+      document.getElementById('evento-descricao').value = ev.descricao || '';
+
+      document.getElementById('titulo-form-evento').textContent = `Editando evento #${ev.id_evento}`;
+      document.getElementById('btn-salvar-evento').textContent = 'Atualizar evento';
+      document.getElementById('btn-cancelar-edicao').style.display = 'inline-block';
+      document.getElementById('form-evento').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function excluirEvento(idEvento) {
+      if (!confirm('Deseja realmente excluir este evento da agenda?')) return;
+
+      try {
+        const resp = await fetch(`${API_URL}/eventos/${idEvento}`, { method: 'DELETE' });
+        const dados = await resp.json();
+        if (!resp.ok) {
+          mostrarFeedback(dados.erro || 'Erro ao excluir evento.', 'erro');
+          return;
+        }
+        mostrarFeedback('Evento excluído com sucesso!', 'ok');
+        carregarEventosAdmin();
+      } catch (e) {
+        mostrarFeedback('Erro de conexão ao excluir evento.', 'erro');
+      }
+    }
+
+    document.getElementById('form-evento')?.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const idEdicao = document.getElementById('evento-id-edicao').value;
+      const categoriaSelecionada = Number(document.getElementById('evento-categoria').value);
+
+      if (!categoriaSelecionada) {
+        mostrarFeedback('Selecione uma categoria antes de salvar o evento.', 'erro');
+        return;
+      }
+
+      const payload = {
+        id_categoria: categoriaSelecionada,
+        id_usuario_admin: usuarioAtual?.id_usuario || 3,
+        titulo: document.getElementById('evento-titulo').value.trim(),
+        descricao: document.getElementById('evento-descricao').value.trim(),
+        data_inicio: document.getElementById('evento-data').value,
+        classificacao: document.getElementById('evento-classificacao').value.trim() || 'Livre',
+        acessibilidade: document.getElementById('evento-acessibilidade').value.trim()
+      };
+
+      const url = idEdicao ? `${API_URL}/eventos/${idEdicao}` : `${API_URL}/eventos`;
+      const metodo = idEdicao ? 'PATCH' : 'POST';
+
+      try {
+        const resp = await fetch(url, {
+          method: metodo,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const dados = await resp.json();
+
+        if (!resp.ok) {
+          mostrarFeedback(dados.erro || 'Erro ao salvar evento.', 'erro');
+          return;
+        }
+
+        mostrarFeedback(idEdicao ? 'Evento atualizado com sucesso!' : 'Evento cadastrado com sucesso!', 'ok');
+        resetarFormularioEvento();
+        carregarEventosAdmin();
+      } catch (err) {
+        mostrarFeedback('Erro ao conectar na API (verifique se node server.js está rodando).', 'erro');
+      }
+    });
+
+    async function carregarEventosAdmin() {
+      const alvo = document.getElementById('lista-eventos-admin');
+      const totalEl = document.getElementById('total-eventos');
+
+      try {
+        const resp = await fetch(`${API_URL}/eventos`);
+        const dados = await resp.json();
+
+        if (!Array.isArray(dados)) {
+          alvo.textContent = 'Não foi possível carregar os eventos.';
+          return;
+        }
+
+        eventosCache = dados;
+        if (totalEl) totalEl.textContent = dados.length;
+
+        if (dados.length === 0) {
+          alvo.innerHTML = '<p>Nenhum evento cadastrado até o momento.</p>';
+          return;
+        }
+
+        alvo.innerHTML = dados.map(ev => {
+          const dataFmt = ev.data_inicio
+            ? new Date(ev.data_inicio).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+            : 'Sem data';
+
+          return `
+            <div class="linha-item">
+              <div>
+                <strong>${ev.titulo}</strong> — <span>${ev.categoria || 'Sem categoria'}</span>
+                <p>${dataFmt} • Classificação: ${ev.classificacao || 'Livre'}${ev.acessibilidade ? ` • ${ev.acessibilidade}` : ''}</p>
+              </div>
+              <div class="linha-acoes">
+                <button type="button" class="btn-editar" onclick="prepararEdicaoEvento(${ev.id_evento})">Editar</button>
+                <button type="button" class="btn-excluir" onclick="excluirEvento(${ev.id_evento})">Excluir</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        alvo.textContent = 'Erro ao conectar na API (verifique se node server.js está rodando).';
+      }
+    }
+
+    async function alterarTipoUsuario(idUsuario, novoTipo) {
+      try {
+        const resp = await fetch(`${API_URL}/usuarios/${idUsuario}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tipo_usuario: novoTipo })
+        });
+        const dados = await resp.json();
+
+        if (!resp.ok) {
+          mostrarFeedback(dados.erro || 'Erro ao atualizar perfil do usuário.', 'erro');
+          return;
+        }
+
+        if (usuarioAtual && Number(usuarioAtual.id_usuario) === Number(idUsuario)) {
+          const atualizada = { ...usuarioAtual, tipo_usuario: novoTipo };
+          localStorage.setItem('usuarioTeatro', JSON.stringify(atualizada));
+        }
+
+        mostrarFeedback('Perfil do usuário atualizado com sucesso!', 'ok');
+        carregarUsuariosAdmin();
+      } catch (e) {
+        mostrarFeedback('Erro ao conectar na API ao atualizar usuário.', 'erro');
+      }
+    }
+
+    async function excluirUsuario(idUsuario) {
+      if (usuarioAtual && Number(usuarioAtual.id_usuario) === Number(idUsuario)) {
+        mostrarFeedback('Você não pode excluir o usuário que está logado no momento.', 'erro');
+        return;
+      }
+
+      if (!confirm('Deseja realmente excluir este usuário?')) return;
+
+      try {
+        const resp = await fetch(`${API_URL}/usuarios/${idUsuario}`, { method: 'DELETE' });
+        const dados = await resp.json();
+
+        if (!resp.ok) {
+          mostrarFeedback(dados.erro || 'Erro ao excluir usuário.', 'erro');
+          return;
+        }
+
+        mostrarFeedback('Usuário excluído com sucesso!', 'ok');
+        carregarUsuariosAdmin();
+      } catch (e) {
+        mostrarFeedback('Erro ao conectar na API ao excluir usuário.', 'erro');
+      }
+    }
+
+    async function carregarUsuariosAdmin() {
+      const alvo = document.getElementById('lista-usuarios-admin');
+      const totalEl = document.getElementById('total-usuarios');
+
+      try {
+        const resp = await fetch(`${API_URL}/usuarios`);
+        const dados = await resp.json();
+
+        if (!Array.isArray(dados)) {
+          alvo.textContent = 'Não foi possível carregar os usuários.';
+          return;
+        }
+
+        if (totalEl) totalEl.textContent = dados.length;
+
+        alvo.innerHTML = dados.map(u => {
+          const ehSessaoAtual = usuarioAtual && Number(u.id_usuario) === Number(usuarioAtual.id_usuario);
+          const tipoAtual = (u.tipo_usuario || 'USUARIO').toUpperCase();
+          const proximoTipo = tipoAtual === 'ADMIN' ? 'USUARIO' : 'admin';
+
+          return `
+            <div class="linha-item">
+              <div>
+                <strong>${u.nome}</strong> ${ehSessaoAtual ? '<span>(Sessão ativa)</span>' : ''} — ${u.email}
+                <p>Perfil: <strong>${u.tipo_usuario || 'USUARIO'}</strong>${u.telefone ? ` • Tel: ${u.telefone}` : ''}</p>
+              </div>
+              <div class="linha-acoes">
+                <button type="button" class="btn-editar" onclick="alterarTipoUsuario(${u.id_usuario}, '${proximoTipo}')">
+                  Tornar ${proximoTipo}
+                </button>
+                <button
+                  type="button"
+                  class="btn-excluir"
+                  onclick="excluirUsuario(${u.id_usuario})"
+                  ${ehSessaoAtual ? 'disabled title="Não é possível excluir a conta em uso"' : ''}
+                >
+                  Excluir
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        alvo.textContent = 'Erro ao conectar na API (verifique se node server.js está rodando).';
+      }
+    }
+
+    async function carregarCategoriasAdmin() {
+      const select = document.getElementById('evento-categoria');
+      if (!select) return;
+
+      const valorAtual = select.value;
+
+      try {
+        const resp = await fetch(`${API_URL}/categorias`);
+        const categorias = await resp.json();
+
+        if (!Array.isArray(categorias) || categorias.length === 0) {
+          select.innerHTML = '<option value="">Nenhuma categoria cadastrada</option>';
+          return;
+        }
+
+        select.innerHTML =
+          '<option value="">Selecione uma categoria</option>' +
+          categorias
+            .map(c => `<option value="${c.id_categoria}">${c.nome}</option>`)
+            .join('');
+
+        if (valorAtual) select.value = valorAtual;
+      } catch (e) {
+        select.innerHTML = '<option value="">Erro ao carregar categorias</option>';
+      }
+    }
+
+    const formNovaCategoria = document.getElementById('form-nova-categoria');
+    if (formNovaCategoria) {
+      formNovaCategoria.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('nova-categoria-nome');
+        const nome = input.value.trim();
+        if (!nome) return;
+
+        try {
+          const resp = await fetch(`${API_URL}/categorias`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nome })
+          });
+          const dados = await resp.json();
+
+          if (!resp.ok) {
+            mostrarFeedback(dados.erro || 'Erro ao criar categoria.', 'erro');
+            return;
+          }
+
+          input.value = '';
+          mostrarFeedback(`Categoria "${dados.nome}" criada!`, 'ok');
+          await carregarCategoriasAdmin();
+          document.getElementById('evento-categoria').value = dados.id_categoria;
+        } catch (err) {
+          mostrarFeedback('Erro ao conectar na API ao criar categoria.', 'erro');
+        }
+      });
+    }
+
+    carregarCategoriasAdmin();
+    carregarEventosAdmin();
+    carregarUsuariosAdmin();
+  </script>
+</body>
+</html>

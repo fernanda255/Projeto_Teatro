@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especificações - Teatro Municipal</title>
+    <link rel="stylesheet" href="especificacoes.css">
+</head>
+
+<body>
+
+    <!-- ACESSIBILIDADE -->
+    <div class="acessibilidade">
+        <p>Prefeitura Municipal de Mococa</p>
+
+        <div>
+            <a href="#">Aumentar texto</a>
+            <a href="#">Contraste</a>
+            <a href="#">Libras</a>
+            <a href="#">Acessibilidade</a>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header>
+
+        <div class="topo">
+            <img src="img/logo prefeitura.png" alt="Logo da Prefeitura de Mococa">
+
+            <div>
+                <p>📞(19) 3665-8044</p>
+                <p>Atendimento: segunda a sexta, 9h às 17h</p>
+            </div>
+        </div>
+
+        <!-- MENU -->
+        <nav>
+            <a href="index.html#inicio">Início</a>
+            <a href="index.html#teatro">O Teatro</a>
+            <a href="index.html#agenda">Agenda Cultural</a>
+            <a href="index.html#noticias">Notícias</a>
+            <a href="index.html#ingressos">Ingressos</a>
+            <a href="index.html#contato">Contato</a>
+        </nav>
+
+    </header>
+
+    <!-- CARROSSEL DA HISTÓRIA -->
+    <section class="inicio">
+
+        <div class="carrossel">
+
+            <div class="slide ativo">
+                <img src="img/teatro.webp" alt="Teatro Municipal de Mococa">
+            </div>
+
+            <div class="slide">
+                <img src="img/assentos.webp" alt="Interior do Teatro Municipal">
+            </div>
+
+            <div class="slide">
+                <img src="img/img piano.webp" alt="Espaço cultural do teatro">
+            </div>
+
+        </div>
+
+        <div class="texto-inicio">
+
+
+            <h1>
+                Especificações Técnicas
+            </h1>
+
+            <p>
+                Conheça um pouco mais sobre o espaço do Teatro Municipal.
+            </p>
+
+        </div>
+
+        <!-- SETAS -->
+        <button class="anterior" onclick="mudarSlide(-1)">&#10094;</button>
+        <button class="proximo" onclick="mudarSlide(1)">&#10095;</button>
+
+        <!-- INDICADORES -->
+        <div class="indicadores">
+            <span class="indicador ativo" onclick="irParaSlide(0)"></span>
+            <span class="indicador" onclick="irParaSlide(1)"></span>
+            <span class="indicador" onclick="irParaSlide(2)"></span>
+        </div>
+
+    </section>
+
+    <!-- ESPECIFICACOES -->
+    <section class="especificacoes">
+
+        <div>
+            <p class="subtitulo">Especificações Técnicas</p>
+
+            <h4>Estilo e Vocação:</h4>
+            <p>
+                Palco tradicional com caixa cênica preparada para espetáculos teatrais, apresentações musicais, dança e
+                projeções audiovisuais
+            </p>
+
+            <h4>Infraestrutura e Segurança:</h4>
+            <p>
+                Sistemas elétrico e hidráulico totalmente modernizados nas reformas recentes, acompanhados de
+                restauração estrutural de telhado, portas e janelas.
+            </p>
+
+            <h4>Divulgação no Local:</h4>
+            <p>
+                Espaço externo regulamentado para a instalação de 1 banner móvel de divulgação na fachada, no tamanho
+                padrão de 1,50 m × 2,00 m (não sendo permitida a colagem de cartazes ou faixas nas paredes internas e
+                externas)
+            </p>
+
+            <h4>Localização:</h4>
+            <p>
+                Praça Marechal Deodoro, nº 82 – Centro, Mococa/SP.
+            </p>
+        </div>
+
+        <img src="img/pessoas teatro.webp" alt="assentos do Teatro">
+
+    </section>
+
+    <!-- VOLTAR -->
+    <section class="voltar">
+        <a href="index.html#teatro">← Voltar para a página inicial</a>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+
+        <h3>TEATRO MUNICIPAL</h3>
+
+        <p>Informação, cultura e acesso à programação cultural.</p>
+
+        <p>Prefeitura Municipal de Mococa - SP</p>
+
+        <p>© 2026 Teatro Municipal de Mococa</p>
+
+    </footer>
+
+    <script>
+
+        let slideAtual = 0;
+
+        const slides = document.querySelectorAll(".slide");
+        const indicadores = document.querySelectorAll(".indicador");
+
+        function mostrarSlide(numero) {
+
+            slides[slideAtual].classList.remove("ativo");
+            indicadores[slideAtual].classList.remove("ativo");
+
+            slideAtual = (numero + slides.length) % slides.length;
+
+            slides[slideAtual].classList.add("ativo");
+            indicadores[slideAtual].classList.add("ativo");
+        }
+
+        function mudarSlide(direcao) {
+            mostrarSlide(slideAtual + direcao);
+        }
+
+        function irParaSlide(numero) {
+            mostrarSlide(numero);
+        }
+
+        setInterval(function () {
+            mudarSlide(1);
+        }, 8000);
+
+    </script>
+
+    <!-- VLibras - Acessibilidade em Libras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+</body>
+
+</html>
